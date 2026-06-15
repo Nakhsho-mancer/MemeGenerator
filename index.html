@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Meme Generator Main Page</title>
+</head>
+
+<body onload="onInit()">
+    <h1 class="page_header">Meme Generator</h1>
+
+    <h2 class="nav_header">
+        <p onclick="onNavClick('editor')">editor</p>
+        <p onclick="onNavClick('gallery')">gallery</p>
+    </h2>
+
+    <section class="meme_gallery"></section>
+
+    <section class="generator_container hidden">
+        <div class="canvases_container">
+            <canvas class="generator_canvas"></canvas>
+            <canvas class="second_layer_canvas"></canvas>
+        </div>
+
+        <div class="genrator_editor">
+            <input type="text" id="meme-text" name="meme-text" placeholder="Enter meme text" class="meme_text"
+                oninput="onTextChange(value)"></input>
+            <div class="editor_btn_container">
+                <button onclick="onFontSize(true)">🗚</button>
+                <button onclick="onFontSize()">🗛</button>
+                <label for="text_color">🎨</label>
+                <input type="color" id="text_color" value="#000000" oninput="onColorChange(value)">
+                <div class="font_dropdown_container">
+                    <button class="font_toggle" onclick="onFontBtn()">Font ▾</button>
+                    <fieldset class="font_fieldset hidden">
+                        <legend>Font</legend>
+                        <label for="Ariel" style="font-family:Ariel">Ariel</label>
+                        <input type="radio" name="text_font" id="Ariel" value="Ariel" checked>
+
+                        <label for="Times New Roman" style="font-family:Times New Roman">Times New Roman</label>
+                        <input type="radio" name="text_font" id="Times New Roman" value="Times New Roman">
+
+                        <label for="Courier New" style="font-family:Courier New">Courier New</label>
+                        <input type="radio" name="text_font" id="Courier New" value="Courier New">
+
+                        <label for="Fantasy" style="font-family:Fantasy">Fantasy</label>
+                        <input type="radio" name="text_font" id="Fantasy" value="Fantasy">
+
+                        <label for="cursive" style="font-family:cursive">cursive</label>
+                        <input type="radio" name="text_font" id="cursive" value="cursive">
+                    </fieldset>
+                </div>
+                <button onclick="editorReset(); renderMemeText()">clear</button>
+            </div>
+            <div class="editor_share_container">
+                <a href="#" onclick="onDownloadMeme(this)" download="new-meme">Download</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/editor/meme.service.js"></script>
+    <script src="js/gallery/gallery.service.js"></script>
+
+    <script src="js/gallery/gallery.controller.js"></script>
+    <script src="js/editor/meme.controller.js"></script>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
